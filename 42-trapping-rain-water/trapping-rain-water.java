@@ -5,7 +5,7 @@ class Solution {
 
         int l = 0,r = n-1;
 
-        int lm = 0,rm = 0, w=0;
+        int lm = 0, rm = 0, w = 0;
 
         for(int i=0;i<n;i++)
         {
@@ -17,9 +17,10 @@ class Solution {
                     {
                         lm = height[l];
                     }
+
                     else
                     {
-                        w += lm - height[l];
+                        w+=lm-height[l];
                     }
 
                     l++;
@@ -31,9 +32,10 @@ class Solution {
                     {
                         rm = height[r];
                     }
+
                     else
                     {
-                        w += rm - height[r];
+                        w+=rm - height[r];
                     }
 
                     r--;
