@@ -3,30 +3,30 @@ class Solution {
 
         Stack<Character> st = new Stack<>();
 
-        for(char ch:s.toCharArray()){
-
-            if(ch == '(' || ch == '{' || ch == '['){
-
-                st.push(ch);
+        for(char c : s.toCharArray())
+        {
+            if(c=='[' || c=='(' || c=='{')
+            {
+                st.push(c);
             }
 
-            else{
-
-                if(st.isEmpty()){
-
+            else
+            {
+                if(st.empty())
+                {
                     return false;
                 }
 
-                char top = st.pop();
+                char t = st.pop();
 
-                if((ch == ')' && top != '(') ||( ch == '}' && top != '{' )|| (ch == ']' && top !='[')){
-
+                if((c==')' && t!='(') || (c=='}' && t!='{') || (c==']' && t!='['))
+                {
                     return false;
                 }
             }
         }
 
-        return st.isEmpty();
+        return st.empty();
         
     }
 }
