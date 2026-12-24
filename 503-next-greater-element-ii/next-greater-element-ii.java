@@ -5,30 +5,22 @@ class Solution {
 
         int ans[] = new int[n];
 
-        for(int i=0;i<n;i++){
+        for(int i=0;i<n;i++)
+        {
+            ans[i] = -1;
 
-            boolean nge = false;
+            for(int j=1;j<n;j++)
+            {
+                int k = (i+j)%n;
 
-            for(int j=i+1;j<2*n;j++){
-
-                if(nums[i]<nums[j%n]){
-
-                    ans[i] = nums[j%n];
-
-                    nge = true;
+                if(nums[k]>nums[i])
+                {
+                    ans[i] = nums[k];
 
                     break;
                 }
             }
-
-            if(nge == false){
-
-
-                ans[i] = -1;
-            }
         }
-
         return ans;
-        
     }
 }
