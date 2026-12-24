@@ -1,20 +1,18 @@
 class Solution {
     public int rob(int[] nums) {
 
-        int p1 = 0;
+        int a = 0,b=0;
 
-        int p2 = 0;
+        for(int x:nums)
+        {
+            int c = Math.max(b,a+x);
 
-        for(int n : nums){
+            a=b;
 
-            int temp = Math.max(p1,p2+n);
-
-            p2 = p1;
-
-            p1 = temp;
+            b=c;
         }
 
-        return p1;
+        return b;
         
     }
 }
